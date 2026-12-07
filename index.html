@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Task Manager</title>
   <link rel="stylesheet" href="css/styles.css">
@@ -10,7 +11,11 @@
 </head>
 <body>
   <main>
-    <h1>Task Manager</h1>
+    <header>
+      <h1>Task Manager</h1>
+    </header>
+
+    <p id="message" role="alert"></p>
 
     <form id="task-form">
       <fieldset id="task-fields">
@@ -48,23 +53,10 @@
       </fieldset>
     </form>
 
-    <p id="message" role="alert"></p>
-
     <section aria-labelledby="list-title">
       <h2 id="list-title">Tasks</h2>
       <p id="empty-message" hidden>No tasks yet.</p>
-      <table id="task-table" aria-labelledby="list-title" hidden>
-        <thead>
-          <tr>
-            <th scope="col">Title</th>
-            <th scope="col">Date</th>
-            <th scope="col">Description</th>
-            <th scope="col">Status</th>
-            <th scope="col">Actions</th>
-          </tr>
-        </thead>
-        <tbody id="task-list"></tbody>
-      </table>
+      <ul id="task-list" role="list" hidden></ul>
     </section>
   </main>
 </body>

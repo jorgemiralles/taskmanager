@@ -75,24 +75,25 @@ The app starts with no tasks. The tasks in the feature file's `Background` are e
 
 ## 6. User interface
 
-The page has three parts, from top to bottom:
+The page has three parts:
 
-1. **Form**, used for both creating and editing:
+1. **Message area** for errors, with `role="alert"`, above the rest.
+2. **Form**, used for both creating and editing:
    - Title: `<input type="text">`
    - Date: `<input type="date">`
    - Description: `<textarea>`
    - Status: `<select>`
    - Submit button: "Add task", or "Save changes" when editing
    - Cancel button: visible only when editing
-2. **Message area** for errors, with `role="alert"`.
-3. **Task list**: a table with title, date, description, status and actions (Edit, Delete). When empty, it shows "No tasks yet."
+3. **Task list**: one card per task with title, status, date, description (if any) and actions (Edit, Delete). When empty, it shows "No tasks yet."
 
 Requirements:
 
 - Every form field has a `<label>`.
 - All actions work with the keyboard, with visible focus.
 - Status is shown as text, not by color alone.
-- The layout is usable from 320px wide; on narrow screens, each table row may stack as a card.
+- On wide screens the form sits beside the task list; on narrow screens it sits above it. The layout is usable from 320px wide.
+- Colors follow the system's light or dark setting.
 
 ## 7. Behavior
 

@@ -11,7 +11,6 @@ const submitButton = document.getElementById('submit-button');
 const cancelButton = document.getElementById('cancel-button');
 const message = document.getElementById('message');
 const emptyMessage = document.getElementById('empty-message');
-const taskTable = document.getElementById('task-table');
 const taskList = document.getElementById('task-list');
 
 let tasks = [];
@@ -32,39 +31,49 @@ function commitTasks(newTasks) {
 }
 
 function render() {
-  taskList.replaceChildren(...tasks.map(createRow));
-  taskTable.hidden = tasks.length === 0;
+  taskList.replaceChildren(...tasks.map(createCard));
+  taskList.hidden = tasks.length === 0;
   emptyMessage.hidden = tasks.length > 0;
 }
 
-function createRow(task) {
-  const row = document.createElement('tr');
-  const actions = createCell('Actions', '');
+function createCard(task) {
+  const card = document.createElement('li');
+  card.className = 'task';
+  card.dataset.status = task.status;
+
+  const details = document.createElement('div');
+  details.className = 'task-details';
+  details.append(
+    createText('h3', 'task-title', task.title),
+    createText('span', 'task-status', task.status),
+    createText('time', 'task-date', task.date)
+  );
+  if (task.description) {
+    details.append(createText('p', 'task-description', task.description));
+  }
+
+  const actions = document.createElement('div');
+  actions.className = 'task-actions';
   actions.append(
     createButton('Edit', task, () => startEditing(task)),
     createButton('Delete', task, () => deleteTask(task))
   );
-  row.append(
-    createCell('Title', task.title),
-    createCell('Date', task.date),
-    createCell('Description', task.description),
-    createCell('Status', task.status),
-    actions
-  );
-  return row;
+
+  card.append(details, actions);
+  return card;
 }
 
-// The label is shown next to the value on narrow screens.
-function createCell(label, text) {
-  const cell = document.createElement('td');
-  cell.dataset.label = label;
-  cell.textContent = text;
-  return cell;
+function createText(tag, className, text) {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  return element;
 }
 
 function createButton(text, task, onClick) {
   const button = document.createElement('button');
   button.type = 'button';
+  button.className = text.toLowerCase();
   button.textContent = text;
   button.setAttribute('aria-label', `${text} ${task.title}`);
   button.addEventListener('click', onClick);
