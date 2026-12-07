@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/storage.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Task Manager</h1>
+
+    <form id="task-form">
+      <fieldset id="task-fields">
+        <legend id="form-title">New task</legend>
+
+        <div class="field">
+          <label for="title">Title</label>
+          <input type="text" id="title" maxlength="100" required>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="date">Date</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status" required>
+              <option>Pending</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="description">Description (optional)</label>
+          <textarea id="description" maxlength="500" rows="3"></textarea>
+        </div>
+
+        <div class="buttons">
+          <button type="submit" id="submit-button" class="primary">Add task</button>
+          <button type="button" id="cancel-button" hidden>Cancel</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <p id="message" role="alert"></p>
+
+    <section aria-labelledby="list-title">
+      <h2 id="list-title">Tasks</h2>
+      <p id="empty-message" hidden>No tasks yet.</p>
+      <table id="task-table" aria-labelledby="list-title" hidden>
+        <thead>
+          <tr>
+            <th scope="col">Title</th>
+            <th scope="col">Date</th>
+            <th scope="col">Description</th>
+            <th scope="col">Status</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="task-list"></tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

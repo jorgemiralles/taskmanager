@@ -6,7 +6,7 @@ Guidance for AI coding agents working in this repository.
 
 taskmanager is a task management CRUD application: users create, view, update and delete tasks.
 
-- **Stage:** specification only. There is no application code yet.
+- **Stage:** first version implemented, covering the scenarios in `specs/start/taskadmin.feature`.
 - **Stack:** static website with HTML, CSS and vanilla JavaScript, storing data in `localStorage`. No dependencies, build step, backend or automated tests.
 
 ## Specs
@@ -39,7 +39,7 @@ The key constraints from `specs/start/spec.md`, which has the full details:
 
 ## Commands
 
-None. Once the app is implemented, open `index.html` in a browser to run it.
+No install or build. Open `index.html` in a browser to run it.
 
 ## Keeping this file useful
 
